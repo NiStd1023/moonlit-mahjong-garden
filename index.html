@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#092f35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="月光麻將">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <meta name="description" content="在月光花園裡，以四川省規則輕鬆配對麻將牌。">
+  <title>月光麻將物語｜療癒系四川省連連看</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="pwa.js"></script>
+</head>
+<body>
+  <div class="sky-glow" aria-hidden="true"></div>
+  <div class="petals petals-a" aria-hidden="true">✦</div><div class="petals petals-b" aria-hidden="true">✧</div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="月光麻將物語">
+        <div class="brand-mark" aria-hidden="true"><span>中</span><i>✦</i></div>
+        <div><div class="brand-title">月光麻將物語</div><div class="brand-en">MOONLIT MAHJONG</div></div>
+      </div>
+      <div class="header-actions">
+        <button class="install-btn" id="installBtn" type="button" hidden>安裝遊戲</button>
+        <button class="icon-btn" id="musicBtn" type="button" aria-label="關閉背景音樂" title="背景音樂">♫</button>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="關閉遊戲音效" title="遊戲音效"><span aria-hidden="true">♬</span></button>
+        <button class="help-btn" id="helpBtn" type="button">玩法說明</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="welcome-row">
+        <div class="welcome-copy"><div class="eyebrow"><span>✦</span> A LITTLE MOMENT OF ZEN <span>✦</span></div><h1>連起好心情，<em>讓時光慢一點。</em></h1><p>找出相同的牌，享受一場輕鬆的月光之旅。</p></div>
+        <button class="new-game top-new" id="newGameBtn" type="button"><span class="plus">＋</span> 開始新牌局</button>
+      </div>
+
+      <div class="game-layout">
+        <section class="play-panel" aria-label="麻將連連看遊戲">
+          <div class="panel-heading">
+            <div class="heading-left"><div class="section-kicker">LET'S PLAY <span>✦</span></div><h2 id="levelTitle">經典牌局</h2></div>
+            <div class="stats" aria-label="牌局資訊">
+              <div class="stat"><span class="stat-label">時間</span><strong id="time">00:00</strong></div>
+              <div class="stat"><span class="stat-label">得分</span><strong id="score">0</strong></div>
+              <div class="stat"><span class="stat-label">剩餘</span><strong><span id="remaining">32</span><small> 對</small></strong></div>
+            </div>
+            <button class="pause-btn" id="pauseBtn" type="button" aria-label="暫停遊戲" title="暫停遊戲">Ⅱ</button>
+          </div>
+          <div class="board-surround">
+            <span class="corner corner-tl" aria-hidden="true">✿</span><span class="corner corner-tr" aria-hidden="true">✿</span><span class="corner corner-bl" aria-hidden="true">✿</span><span class="corner corner-br" aria-hidden="true">✿</span>
+            <div class="board-wrap" id="boardWrap">
+              <div id="board" class="board" role="grid" aria-label="麻將牌面"></div>
+              <svg id="pathLayer" class="path-layer" aria-hidden="true"></svg>
+              <div class="pause-overlay" id="pauseOverlay" hidden><div class="pause-symbol">❚❚</div><strong>休息一下</strong><span>準備好了再繼續</span><button type="button" id="resumeBtn">繼續遊戲</button></div>
+            </div>
+          </div>
+          <div class="panel-foot"><span><i>✦</i> 點選兩張相同的牌來消除</span><span id="comboLabel" aria-live="polite">慢慢玩，好運正在發生</span></div>
+        </section>
+
+        <aside class="side-panel" aria-label="遊戲工具及設定">
+          <div class="side-card tools-card"><div class="side-title"><span class="side-icon">✧</span><div><h3>小小幫手</h3><p>卡住的時候，讓我幫你</p></div></div>
+            <div class="tool-grid">
+              <button class="tool-btn" id="hintBtn" type="button"><span class="tool-illustration hint-illustration">✦</span><span><strong>提示</strong><small>找一組配對</small></span></button>
+              <button class="tool-btn" id="shuffleBtn" type="button"><span class="tool-illustration shuffle-illustration">⤨</span><span><strong>洗牌</strong><small>重新排列</small></span></button>
+            </div><div class="tool-note">提示 −50 分 · 洗牌 −150 分</div>
+          </div>
+          <div class="side-card theme-card"><div class="side-title"><span class="side-icon">❀</span><div><h3>換個好心情</h3><p>選一套喜歡的牌面</p></div></div>
+            <div class="theme-options" role="group" aria-label="選擇牌面主題">
+              <button class="theme-option active" type="button" data-theme="classic" aria-pressed="true"><span class="theme-preview theme-classic">中</span><span><strong>經典麻將</strong><small>熟悉的好滋味</small></span><span class="theme-check">✓</span></button>
+              <button class="theme-option" type="button" data-theme="garden" aria-pressed="false"><span class="theme-preview theme-garden">🌸</span><span><strong>花園漫遊</strong><small>花朵與小動物</small></span><span class="theme-check">✓</span></button>
+              <button class="theme-option" type="button" data-theme="cosmos" aria-pressed="false"><span class="theme-preview theme-cosmos">🌙</span><span><strong>星空旅行</strong><small>閃閃發光的宇宙</small></span><span class="theme-check">✓</span></button>
+            </div>
+          </div>
+          <div class="wisdom"><span>☾</span><p>在忙碌的日子裡，<br>留一點時間給自己。</p><i>✦</i></div>
+        </aside>
+      </div>
+      <footer>一張一張，慢慢來。<span>✦</span> GOOD THINGS TAKE TIME</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="update-notice" id="updateNotice" role="status" hidden><span>✦ 有新版本可以更新</span><button id="updateBtn" type="button">立即更新</button><button id="updateClose" class="update-close" type="button" aria-label="稍後更新">×</button></div>
+  <dialog id="helpDialog" class="game-dialog"><div class="dialog-inner"><button class="dialog-close" type="button" data-close aria-label="關閉">×</button><span class="dialog-emblem">✧</span><div class="dialog-kicker">HOW TO PLAY</div><h2>一起來玩吧</h2><p class="dialog-intro">把相同的牌連起來，就能消除囉！</p><div class="rule-list"><div><span>01</span><p><strong>找到相同牌面</strong>點選任意兩張圖案相同的牌。</p></div><div><span>02</span><p><strong>最多轉彎兩次</strong>兩張牌之間的連線不能穿過其他牌，可以從牌陣外圍繞過。</p></div><div><span>03</span><p><strong>清空牌面就過關</strong>需要幫忙時，可以使用提示或洗牌；連續配對可獲得額外分數。</p></div><div><span>04</span><p><strong>把遊戲加入主畫面</strong>使用瀏覽器的安裝功能；iPhone 可點「分享」後選擇「加入主畫面」。首次載入完成後可離線遊玩。</p></div></div><button class="primary-btn" data-close type="button">知道了，開始遊戲</button></div></dialog>
+  <dialog id="newDialog" class="game-dialog"><div class="dialog-inner"><button class="dialog-close" type="button" data-close aria-label="關閉">×</button><span class="dialog-emblem">✿</span><div class="dialog-kicker">A FRESH START</div><h2>展開一場新旅程</h2><p class="dialog-intro">選擇牌局大小，就能重新開始。</p><div class="level-options"><button type="button" data-level="easy"><span>🌱</span><div><strong>悠閒</strong><small>6 × 8 ・24 對</small></div><b>輕鬆玩</b></button><button type="button" data-level="classic"><span>🌸</span><div><strong>經典</strong><small>8 × 8 ・32 對</small></div><b>推薦</b></button><button type="button" data-level="challenge"><span>🌙</span><div><strong>挑戰</strong><small>10 × 8 ・40 對</small></div><b>盡情玩</b></button></div><p class="dialog-note">開始新牌局後，目前進度將會重新計算。</p></div></dialog>
+  <dialog id="winDialog" class="game-dialog"><div class="dialog-inner win-content"><span class="dialog-emblem win-star">✦</span><div class="dialog-kicker">WELL DONE!</div><h2>太棒了，全部連起來了！</h2><p class="dialog-intro">送你一片月光，也送你滿滿好心情。</p><div class="win-stats"><div><span>完成時間</span><strong id="winTime">00:00</strong></div><div><span>獲得分數</span><strong id="winScore">0</strong></div></div><button class="primary-btn" id="winAgain" type="button">再玩一局</button><button class="text-btn" id="winClose" type="button">欣賞完成的牌局</button></div></dialog>
+</body>
+</html>

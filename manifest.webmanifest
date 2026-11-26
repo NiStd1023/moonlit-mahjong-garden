@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "月光麻將物語",
+  "short_name": "月光麻將",
+  "description": "以四川省玩法配對麻將牌，在月光花園裡享受輕鬆時光。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#092b31",
+  "theme_color": "#092f35",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
